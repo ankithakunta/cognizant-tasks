@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Plugins & Sass — BS5 Hub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="../css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg hub-navbar sticky-top">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+      <span class="brand-icon"><i class="bi bi-bootstrap-fill"></i></span>
+      <span class="brand-text">BS5 <span class="text-accent">Hub</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <i class="bi bi-list text-white fs-4"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house-door me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="grid.html"><i class="bi bi-grid me-1"></i>Grid</a></li>
+        <li class="nav-item"><a class="nav-link" href="components.html"><i class="bi bi-puzzle me-1"></i>Components</a></li>
+        <li class="nav-item"><a class="nav-link" href="forms.html"><i class="bi bi-ui-checks me-1"></i>Forms</a></li>
+        <li class="nav-item"><a class="nav-link" href="utilities.html"><i class="bi bi-tools me-1"></i>Utilities</a></li>
+        <li class="nav-item"><a class="nav-link active" href="plugins.html"><i class="bi bi-plugin me-1"></i>Plugins</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="../index.html" class="text-accent">Home</a></li>
+        <li class="breadcrumb-item active text-muted">JS Plugins & Sass</li>
+      </ol>
+    </nav>
+    <h1><i class="bi bi-gear-wide-connected text-accent me-3"></i>JS Plugins & Sass</h1>
+    <p>Exercises 18–19: Modals, Accordion, Tooltips, Offcanvas, Toast, and Sass Theme Demo.</p>
+  </div>
+</div>
+
+<!-- EXERCISE 18.1 — MODALS -->
+<section class="exercise-section">
+  <div class="container">
+    <span class="ex-label">Exercise 18.1</span>
+    <h2 class="ex-title">Modal Popups</h2>
+    <p class="ex-desc">Bootstrap modal triggered by a button. Multiple variants — basic, form, and confirmation.</p>
+    <div class="demo-box">
+      <div class="d-flex gap-3 flex-wrap">
+        <!-- Basic modal trigger -->
+        <button class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#basicModal">
+          <i class="bi bi-box-arrow-up-right me-2"></i>Basic Modal
+        </button>
+        <!-- Form modal trigger -->
+        <button class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#formModal">
+          <i class="bi bi-ui-checks me-2"></i>Form Modal
+        </button>
+        <!-- Confirm modal trigger -->
+        <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#confirmModal">
+          <i class="bi bi-exclamation-triangle me-2"></i>Confirm Modal
+        </button>
+      </div>
+      <div class="code-snippet">&lt;!-- Trigger --&gt;
+&lt;button data-bs-toggle="modal" data-bs-target="#myModal"&gt;Open Modal&lt;/button&gt;
+
+&lt;!-- Modal --&gt;
+&lt;div class="modal fade" id="myModal" tabindex="-1"&gt;
+  &lt;div class="modal-dialog"&gt;
+    &lt;div class="modal-content"&gt;
+      &lt;div class="modal-header"&gt;...&lt;/div&gt;
+      &lt;div class="modal-body"&gt;...&lt;/div&gt;
+      &lt;div class="modal-footer"&gt;...&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXERCISE 18.2 — ACCORDION -->
+<section class="exercise-section">
+  <div class="container">
+    <span class="ex-label">Exercise 18.2</span>
+    <h2 class="ex-title">Accordion Plugin</h2>
+    <p class="ex-desc">Collapsible accordion using Bootstrap JavaScript behavior. Click to expand/collapse sections.</p>
+    <div class="demo-box">
+      <div class="accordion accordion-bs5" id="faqAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+              <i class="bi bi-question-circle text-accent me-2"></i>What is Bootstrap 5?
+            </button>
+          </h2>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Bootstrap 5 is the world's most popular front-end open source toolkit. It features an HTML, CSS, and JavaScript framework for developing responsive, mobile-first projects on the web.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+              <i class="bi bi-grid text-accent me-2"></i>How does the Bootstrap grid system work?
+            </button>
+          </h2>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Bootstrap's grid is based on a 12-column flexbox system. Use .container, .row, and .col-* classes. Breakpoints include xs, sm, md, lg, xl, and xxl, letting you control layout at every screen size.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+              <i class="bi bi-code-slash text-accent me-2"></i>Can Bootstrap be customized with Sass?
+            </button>
+          </h2>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Yes! Bootstrap 5 is built with Sass. You can import Bootstrap's source Sass files and override variables before compiling. This gives you full control over colors, fonts, spacing, and more.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+              <i class="bi bi-bootstrap text-accent me-2"></i>Does Bootstrap 5 require jQuery?
+            </button>
+          </h2>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">No! Bootstrap 5 dropped jQuery as a dependency. All JavaScript plugins now use vanilla JavaScript, making the library lighter and faster.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MORE PLUGINS -->
+<section class="exercise-section">
+  <div class="container">
+    <span class="ex-label">Bonus Plugins</span>
+    <h2 class="ex-title">Tooltips, Popovers, Toast & Offcanvas</h2>
+    <p class="ex-desc">Additional interactive Bootstrap JS plugins — all triggered by clicking the buttons below.</p>
+    <div class="demo-box">
+      <div class="row g-4">
+        <!-- Tooltips -->
+        <div class="col-md-6">
+          <h6 class="text-accent mb-3">Tooltips</h6>
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-outline-light btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="Tooltip on top!">Top</button>
+            <button class="btn btn-outline-light btn-sm" data-bs-toggle="tooltip" data-bs-placement="right" title="Tooltip on right!">Right</button>
+            <button class="btn btn-outline-light btn-sm" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Tooltip on bottom!">Bottom</button>
+            <button class="btn btn-outline-light btn-sm" data-bs-toggle="tooltip" data-bs-placement="left" title="Tooltip on left!">Left</button>
+          </div>
+        </div>
+        <!-- Popovers -->
+        <div class="col-md-6">
+          <h6 class="text-accent mb-3">Popovers</h6>
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-outline-light btn-sm" data-bs-toggle="popover" data-bs-title="Popover Title" data-bs-content="This is popover content with more details." data-bs-trigger="click">Click Popover</button>
+            <button class="btn btn-outline-light btn-sm" data-bs-toggle="popover" data-bs-title="Hover Popover" data-bs-content="Triggered on hover!" data-bs-trigger="hover">Hover Popover</button>
+          </div>
+        </div>
+        <!-- Toast -->
+        <div class="col-md-6">
+          <h6 class="text-accent mb-3">Toast Notifications</h6>
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-success btn-sm" onclick="showToast('success')"><i class="bi bi-check-circle me-1"></i>Success Toast</button>
+            <button class="btn btn-danger btn-sm" onclick="showToast('error')"><i class="bi bi-x-circle me-1"></i>Error Toast</button>
+            <button class="btn btn-warning btn-sm" onclick="showToast('warning')"><i class="bi bi-exclamation-triangle me-1"></i>Warning Toast</button>
+          </div>
+        </div>
+        <!-- Offcanvas -->
+        <div class="col-md-6">
+          <h6 class="text-accent mb-3">Offcanvas Drawer</h6>
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-accent btn-sm" data-bs-toggle="offcanvas" data-bs-target="#offcanvasLeft"><i class="bi bi-layout-sidebar me-1"></i>Left Sidebar</button>
+            <button class="btn btn-outline-light btn-sm" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight"><i class="bi bi-layout-sidebar-reverse me-1"></i>Right Panel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SASS CUSTOMIZATION -->
+<section class="exercise-section" id="sass">
+  <div class="container">
+    <span class="ex-label">Exercise 19.1 & 19.2</span>
+    <h2 class="ex-title">Sass Customization Demo</h2>
+    <p class="ex-desc">This simulates what Sass variable customization does. Pick a theme color and border-radius to preview a live component rebuild — as if you changed $primary and $border-radius in _variables.scss.</p>
+    <div class="demo-box">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h6 class="text-accent mb-3">Theme Controls</h6>
+          <div class="mb-3">
+            <label class="form-label text-muted small">$primary color</label>
+            <div class="d-flex gap-2 flex-wrap">
+              <div class="theme-swatch active" style="background:#0d6efd;" onclick="applyTheme('#0d6efd', this)" title="Bootstrap Blue"></div>
+              <div class="theme-swatch" style="background:#00e5c3;" onclick="applyTheme('#00e5c3', this)" title="Teal"></div>
+              <div class="theme-swatch" style="background:#6f42c1;" onclick="applyTheme('#6f42c1', this)" title="Purple"></div>
+              <div class="theme-swatch" style="background:#fd7e14;" onclick="applyTheme('#fd7e14', this)" title="Orange"></div>
+              <div class="theme-swatch" style="background:#dc3545;" onclick="applyTheme('#dc3545', this)" title="Red"></div>
+              <div class="theme-swatch" style="background:#198754;" onclick="applyTheme('#198754', this)" title="Green"></div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label text-muted small">$border-radius</label>
+            <div class="d-flex gap-2 flex-wrap">
+              <button class="btn btn-sm btn-outline-light" onclick="applyRadius('0px')">0px (sharp)</button>
+              <button class="btn btn-sm btn-outline-light" onclick="applyRadius('4px')">4px</button>
+              <button class="btn btn-sm btn-outline-light" onclick="applyRadius('8px')">8px (default)</button>
+              <button class="btn btn-sm btn-outline-light" onclick="applyRadius('16px')">16px</button>
+              <button class="btn btn-sm btn-outline-light" onclick="applyRadius('50px')">50px (pill)</button>
+            </div>
+          </div>
+          <div class="code-snippet">// _variables.scss
+$primary: #00e5c3;
+$border-radius: 16px;
+
+// main.scss
+@import "variables";
+@import "bootstrap";</div>
+        </div>
+        <div class="col-md-7">
+          <h6 class="text-accent mb-3">Live Preview</h6>
+          <div class="theme-preview" id="themePreview">
+            <div class="tp-header" id="themeHeader" style="background:#0d6efd;">
+              <i class="bi bi-bootstrap-fill me-2"></i>Themed Component
+            </div>
+            <div class="tp-body">
+              <p class="text-muted small mb-3">This card's primary color and border-radius update when you choose from the controls.</p>
+              <div class="d-flex gap-2 flex-wrap mb-3">
+                <button class="btn btn-sm theme-btn" id="themeBtnPrimary" style="background:#0d6efd; color:#fff; border:none; border-radius:8px;">Primary</button>
+                <button class="btn btn-sm theme-btn-outline" id="themeBtnOutline" style="background:transparent; color:#0d6efd; border:2px solid #0d6efd; border-radius:8px;">Outline</button>
+                <span class="badge" id="themeBadge" style="background:#0d6efd; color:#fff; border-radius:8px;">Badge</span>
+              </div>
+              <div class="progress mb-2" style="height:8px; border-radius:8px;">
+                <div class="progress-bar" id="themeProgress" style="width:70%; background:#0d6efd; border-radius:8px;"></div>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="themeCheck" checked style="accent-color:#0d6efd;">
+                <label class="form-check-label text-muted small" for="themeCheck">Checkbox in themed color</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="hub-footer py-4">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <span><i class="bi bi-bootstrap-fill text-accent me-2"></i><strong>BS5 Hub</strong></span>
+    <div class="d-flex gap-2">
+      <a href="utilities.html" class="btn btn-sm btn-outline-light">← Utilities</a>
+      <a href="../index.html" class="btn btn-sm btn-accent">Home →</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<!-- Basic Modal -->
+<div class="modal fade" id="basicModal" tabindex="-1" aria-labelledby="basicModalLabel">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="background:var(--dark3); border:1px solid var(--border); border-radius:16px;">
+      <div class="modal-header" style="border-bottom:1px solid var(--border);">
+        <h5 class="modal-title" id="basicModalLabel" style="color:#fff; font-family:'Syne',sans-serif;"><i class="bi bi-info-circle text-accent me-2"></i>Basic Modal</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-muted">
+        <p>This is a basic Bootstrap modal. It fades in, traps focus, and closes on backdrop click or Esc key.</p>
+        <p class="mb-0">Uses <code class="text-accent">data-bs-toggle="modal"</code> and <code class="text-accent">data-bs-target="#id"</code> on the trigger button.</p>
+      </div>
+      <div class="modal-footer" style="border-top:1px solid var(--border);">
+        <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-accent">Got it!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Form Modal -->
+<div class="modal fade" id="formModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="background:var(--dark3); border:1px solid var(--border); border-radius:16px;">
+      <div class="modal-header" style="border-bottom:1px solid var(--border);">
+        <h5 class="modal-title" style="color:#fff; font-family:'Syne',sans-serif;"><i class="bi bi-person-plus text-accent me-2"></i>Add New User</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body custom-form">
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-control" placeholder="John Doe" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" placeholder="john@example.com" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Role</label>
+          <select class="form-select">
+            <option>Admin</option>
+            <option>Editor</option>
+            <option>Viewer</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer" style="border-top:1px solid var(--border);">
+        <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-accent" data-bs-dismiss="modal" onclick="showToast('success')">Add User</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal fade" id="confirmModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content" style="background:var(--dark3); border:1px solid var(--border); border-radius:16px;">
+      <div class="modal-body text-center p-4">
+        <i class="bi bi-exclamation-triangle-fill text-danger fs-1 mb-3 d-block"></i>
+        <h5 style="color:#fff; font-family:'Syne',sans-serif;">Delete this item?</h5>
+        <p class="text-muted small">This action cannot be undone.</p>
+        <div class="d-flex gap-2 justify-content-center mt-3">
+          <button class="btn btn-outline-light" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-danger" data-bs-dismiss="modal" onclick="showToast('error')">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OFFCANVAS LEFT -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasLeft" style="background:var(--dark2); border-right:1px solid var(--border); width:280px;">
+  <div class="offcanvas-header" style="border-bottom:1px solid var(--border);">
+    <h5 class="offcanvas-title" style="color:#fff; font-family:'Syne',sans-serif;"><i class="bi bi-bootstrap-fill text-accent me-2"></i>Sidebar</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="list-unstyled">
+      <li class="mb-2"><a href="#" class="d-flex align-items-center gap-3 p-2 rounded text-decoration-none" style="color:var(--accent); background:rgba(0,229,195,.1);"><i class="bi bi-house-door"></i>Dashboard</a></li>
+      <li class="mb-2"><a href="#" class="d-flex align-items-center gap-3 p-2 rounded text-decoration-none" style="color:var(--text-muted);"><i class="bi bi-bar-chart"></i>Analytics</a></li>
+      <li class="mb-2"><a href="#" class="d-flex align-items-center gap-3 p-2 rounded text-decoration-none" style="color:var(--text-muted);"><i class="bi bi-people"></i>Users</a></li>
+      <li class="mb-2"><a href="#" class="d-flex align-items-center gap-3 p-2 rounded text-decoration-none" style="color:var(--text-muted);"><i class="bi bi-gear"></i>Settings</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- OFFCANVAS RIGHT -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" style="background:var(--dark2); border-left:1px solid var(--border); width:320px;">
+  <div class="offcanvas-header" style="border-bottom:1px solid var(--border);">
+    <h5 class="offcanvas-title" style="color:#fff; font-family:'Syne',sans-serif;"><i class="bi bi-bell text-accent me-2"></i>Notifications</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body p-0">
+    <div class="p-3 d-flex gap-3 align-items-start" style="border-bottom:1px solid var(--border);">
+      <div style="width:36px; height:36px; border-radius:50%; background:rgba(0,229,195,.2); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="bi bi-check-circle text-accent"></i></div>
+      <div><p class="mb-0 text-white small">Deployment successful</p><small class="text-muted">2 minutes ago</small></div>
+    </div>
+    <div class="p-3 d-flex gap-3 align-items-start" style="border-bottom:1px solid var(--border);">
+      <div style="width:36px; height:36px; border-radius:50%; background:rgba(255,200,50,.2); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="bi bi-exclamation-triangle text-warning"></i></div>
+      <div><p class="mb-0 text-white small">High CPU usage detected</p><small class="text-muted">15 minutes ago</small></div>
+    </div>
+    <div class="p-3 d-flex gap-3 align-items-start">
+      <div style="width:36px; height:36px; border-radius:50%; background:rgba(13,110,253,.2); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="bi bi-person-plus text-primary"></i></div>
+      <div><p class="mb-0 text-white small">New user registered</p><small class="text-muted">1 hour ago</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999;">
+  <div id="toastEl" class="toast align-items-center border-0" role="alert" style="background:var(--dark3);">
+    <div class="d-flex">
+      <div class="toast-body text-white" id="toastBody"></div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Init tooltips & popovers
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
+document.querySelectorAll('[data-bs-toggle="popover"]').forEach(el => new bootstrap.Popover(el));
+
+// Toast helper
+function showToast(type) {
+  const msgs = {
+    success: '<i class="bi bi-check-circle-fill text-success me-2"></i>Action completed successfully!',
+    error: '<i class="bi bi-x-circle-fill text-danger me-2"></i>Item deleted.',
+    warning: '<i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>Warning: review required.'
+  };
+  document.getElementById('toastBody').innerHTML = msgs[type] || msgs.success;
+  new bootstrap.Toast(document.getElementById('toastEl'), { delay: 3000 }).show();
+}
+
+// Sass theme switcher
+let currentColor = '#0d6efd';
+let currentRadius = '8px';
+
+function applyTheme(color, el) {
+  currentColor = color;
+  document.querySelectorAll('.theme-swatch').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  updatePreview();
+}
+function applyRadius(r) {
+  currentRadius = r;
+  updatePreview();
+}
+function updatePreview() {
+  document.getElementById('themeHeader').style.background = currentColor;
+  document.getElementById('themeHeader').style.borderRadius = currentRadius + ' ' + currentRadius + ' 0 0';
+  document.getElementById('themeBtnPrimary').style.background = currentColor;
+  document.getElementById('themeBtnPrimary').style.borderRadius = currentRadius;
+  document.getElementById('themeBtnOutline').style.color = currentColor;
+  document.getElementById('themeBtnOutline').style.borderColor = currentColor;
+  document.getElementById('themeBtnOutline').style.borderRadius = currentRadius;
+  document.getElementById('themeBadge').style.background = currentColor;
+  document.getElementById('themeBadge').style.borderRadius = currentRadius;
+  document.getElementById('themeProgress').style.background = currentColor;
+  document.getElementById('themeCheck').style.accentColor = currentColor;
+  document.getElementById('themePreview').style.borderRadius = currentRadius;
+}
+</script>
+</body>
+</html>

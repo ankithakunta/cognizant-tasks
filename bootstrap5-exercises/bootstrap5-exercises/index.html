@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bootstrap 5 Exercise Hub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg hub-navbar sticky-top">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <span class="brand-icon"><i class="bi bi-bootstrap-fill"></i></span>
+      <span class="brand-text">BS5 <span class="text-accent">Hub</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <i class="bi bi-list text-white fs-4"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-house-door me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="pages/grid.html"><i class="bi bi-grid me-1"></i>Grid</a></li>
+        <li class="nav-item"><a class="nav-link" href="pages/components.html"><i class="bi bi-puzzle me-1"></i>Components</a></li>
+        <li class="nav-item"><a class="nav-link" href="pages/forms.html"><i class="bi bi-ui-checks me-1"></i>Forms</a></li>
+        <li class="nav-item"><a class="nav-link" href="pages/utilities.html"><i class="bi bi-tools me-1"></i>Utilities</a></li>
+        <li class="nav-item"><a class="nav-link" href="pages/plugins.html"><i class="bi bi-plugin me-1"></i>Plugins</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-bg-grid"></div>
+  <div class="container py-5">
+    <div class="row align-items-center min-vh-50 py-5">
+      <div class="col-lg-7">
+        <span class="badge hero-badge mb-3">19 Modules · 38 Exercises</span>
+        <h1 class="hero-title">Bootstrap 5<br><span class="text-accent">Exercise</span> Hub</h1>
+        <p class="hero-desc">An interactive learning environment covering every Bootstrap 5 concept — from grid layout to JavaScript plugins. Click any module to start practicing.</p>
+        <div class="d-flex gap-3 flex-wrap mt-4">
+          <a href="pages/grid.html" class="btn btn-accent btn-lg">Start Learning <i class="bi bi-arrow-right ms-2"></i></a>
+          <a href="#modules" class="btn btn-outline-light btn-lg">View All Modules</a>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+        <div class="hero-badge-grid">
+          <span class="hb hb-1">Grid</span>
+          <span class="hb hb-2">Flex</span>
+          <span class="hb hb-3">Forms</span>
+          <span class="hb hb-4">Cards</span>
+          <span class="hb hb-5">Icons</span>
+          <span class="hb hb-6">Modal</span>
+          <span class="hb hb-7">Sass</span>
+          <span class="hb hb-8">Nav</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS BAR (decorative) -->
+<div class="progress-bar-section bg-dark py-3">
+  <div class="container">
+    <div class="d-flex align-items-center gap-3">
+      <small class="text-muted">Modules covered:</small>
+      <div class="progress flex-grow-1" style="height:8px;">
+        <div class="progress-bar bg-accent" style="width:100%"></div>
+      </div>
+      <small class="text-accent fw-bold">19 / 19</small>
+    </div>
+  </div>
+</div>
+
+<!-- MODULES GRID -->
+<section id="modules" class="py-5 modules-section">
+  <div class="container">
+    <h2 class="section-title mb-2">All Modules</h2>
+    <p class="text-muted mb-5">Each module links to a fully interactive exercise page.</p>
+    <div class="row g-4">
+
+      <!-- Card Template: repeated for each module -->
+      <div class="col-sm-6 col-lg-4">
+        <a href="pages/grid.html" class="module-card">
+          <div class="mc-icon"><i class="bi bi-grid-3x3-gap"></i></div>
+          <div class="mc-num">01–05</div>
+          <h5 class="mc-title">Grid & Layout</h5>
+          <p class="mc-desc">Container, rows, columns, responsive breakpoints, alignment, and reordering.</p>
+          <span class="mc-tag">6 Exercises</span>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <a href="pages/grid.html#flexbox" class="module-card">
+          <div class="mc-icon"><i class="bi bi-distribute-horizontal"></i></div>
+          <div class="mc-num">06</div>
+          <h5 class="mc-title">Flexbox Utilities</h5>
+          <p class="mc-desc">d-flex, flex-column, flex-md-row, justify-content, align-items.</p>
+          <span class="mc-tag">2 Exercises</span>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <a href="pages/components.html#typography" class="module-card">
+          <div class="mc-icon"><i class="bi bi-type"></i></div>
+          <div class="mc-num">07</div>
+          <h5 class="mc-title">Typography</h5>
+          <p class="mc-desc">Display classes, lead, text-muted, fw-bold, text-transform utilities.</p>
+          <span class="mc-tag">2 Exercises</span>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <a href="pages/forms.html" class="module-card">
+          <div class="mc-icon"><i class="bi bi-ui-checks-grid"></i></div>
+          <div class="mc-num">08</div>
+          <h5 class="mc-title">Forms</h5>
+          <p class="mc-desc">form-control, form-check, input-group, form-floating, validation states.</p>
+          <span class="mc-tag">2 Exercises</span>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <a href="pages/components.html#buttons" class="module-card">
+          <div class="mc-icon"><i class="bi bi-hand-index-thumb"></i></div>
+          <div class="mc-num">09</div>
+          <h5 class="mc-title">Buttons</h5>
+          <p class="mc-desc">All contextual classes, outline variants, button groups, and toggle buttons.</p>
+          <span class="mc-tag">2 Exercises</span>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <a href="pages/components.html#navbar" class="module-card">
+          <div class="mc-icon"><i class="bi bi-list-ul"></i></div>
+          <div class="mc-num">10</div>
+          <h5 class="mc-title">Navbars & Navigation</h5>
+          <p class="mc-desc">Responsive navbar, nav-tabs, nav-pills, tabbed content navigation.</p>
+          <span class="mc-tag">2 Exercises</span>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <a href="pages/components.html#cards" class="module-card">
+          <div class="mc-icon"><i class="bi bi-card-image"></i></div>
+          <div class="mc-num">11</div>
+          <h5 class="mc-title">Cards & Media</h5>
+          <p class="mc-desc">Profile cards, card-body, card-img-top, media object layouts.</p>
+          <span class="mc-tag">2 Exercises</span>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <a href="pages/utilities.html#spacing" class="module-card">
+          <div class="mc-icon"><i class="bi bi-arrows-expand"></i></div>
+          <div class="mc-num">12</div>
+          <h5 class="mc-title">Spacing Utilities</h5>
+          <p class="mc-desc">Margin (m-*, mt-*) and padding (p-*, py-*) utilities for layout.</p>
+          <span class="mc-tag">2 Exercises</span>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <a href="pages/utilities.html#colors" class="module-card">
+          <div class="mc-icon"><i class="bi bi-palette"></i></div>
+          <div class="mc-num">13</div>
+          <h5 class="mc-title">Colors & Backgrounds</h5>
+          <p class="mc-desc">bg-primary, bg-gradient, text colors, contextual background classes.</p>
+          <span class="mc-tag">2 Exercises</span>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <a href="pages/utilities.html#display" class="module-card">
+          <div class="mc-icon"><i class="bi bi-eye"></i></div>
+          <div class="mc-num">14</div>
+          <h5 class="mc-title">Display & Visibility</h5>
+          <p class="mc-desc">d-none, d-md-block, d-lg-flex — responsive show/hide for any breakpoint.</p>
+          <span class="mc-tag">2 Exercises</span>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <a href="pages/utilities.html#borders" class="module-card">
+          <div class="mc-icon"><i class="bi bi-border-all"></i></div>
+          <div class="mc-num">15</div>
+          <h5 class="mc-title">Borders, Shadows & Rounded</h5>
+          <p class="mc-desc">border utilities, shadow, shadow-lg, rounded-pill, rounded-circle.</p>
+          <span class="mc-tag">2 Exercises</span>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <a href="pages/utilities.html#positioning" class="module-card">
+          <div class="mc-icon"><i class="bi bi-bounding-box"></i></div>
+          <div class="mc-num">16</div>
+          <h5 class="mc-title">Positioning Utilities</h5>
+          <p class="mc-desc">position-fixed, position-relative, position-absolute, badge overlays.</p>
+          <span class="mc-tag">2 Exercises</span>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <a href="pages/utilities.html#icons" class="module-card">
+          <div class="mc-icon"><i class="bi bi-emoji-smile"></i></div>
+          <div class="mc-num">17</div>
+          <h5 class="mc-title">Bootstrap Icons</h5>
+          <p class="mc-desc">Social media icons, icon-only buttons, inline SVG and icon fonts.</p>
+          <span class="mc-tag">2 Exercises</span>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <a href="pages/plugins.html" class="module-card">
+          <div class="mc-icon"><i class="bi bi-gear-wide-connected"></i></div>
+          <div class="mc-num">18</div>
+          <h5 class="mc-title">JS Plugins</h5>
+          <p class="mc-desc">Modals, accordion, tooltips, popovers, offcanvas — all interactive.</p>
+          <span class="mc-tag">2 Exercises</span>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <a href="pages/plugins.html#sass" class="module-card">
+          <div class="mc-icon"><i class="bi bi-code-slash"></i></div>
+          <div class="mc-num">19</div>
+          <h5 class="mc-title">Sass Customization</h5>
+          <p class="mc-desc">Live theme switcher demo simulating Sass variable customization.</p>
+          <span class="mc-tag">2 Exercises</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="hub-footer py-4">
+  <div class="container text-center">
+    <p class="mb-1"><i class="bi bi-bootstrap-fill text-accent me-2"></i><strong>Bootstrap 5 Exercise Hub</strong></p>
+    <p class="text-muted small">Built for learning · All 19 modules · 38 interactive exercises</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

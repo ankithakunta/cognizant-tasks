@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Schema – SQL Exercise Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo"><span class="logo-icon">⬡</span><span class="logo-text">SQL Lab</span></div>
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+    </div>
+    <nav class="nav-section">
+      <div class="nav-label">Navigate</div>
+      <a href="index.html" class="nav-item"><span class="nav-icon">⌂</span> Dashboard</a>
+      <a href="schema.html" class="nav-item active"><span class="nav-icon">◈</span> Schema</a>
+      <a href="exercises.html" class="nav-item"><span class="nav-icon">◆</span> All Exercises</a>
+    </nav>
+    <nav class="nav-section">
+      <div class="nav-label">Categories</div>
+      <a href="exercises.html?cat=user" class="nav-item"><span class="nav-icon tag-user">●</span> User Queries</a>
+      <a href="exercises.html?cat=event" class="nav-item"><span class="nav-icon tag-event">●</span> Event Queries</a>
+      <a href="exercises.html?cat=session" class="nav-item"><span class="nav-icon tag-session">●</span> Session Queries</a>
+      <a href="exercises.html?cat=feedback" class="nav-item"><span class="nav-icon tag-feedback">●</span> Feedback Queries</a>
+      <a href="exercises.html?cat=resource" class="nav-item"><span class="nav-icon tag-resource">●</span> Resource Queries</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Database Schema</h1>
+        <span class="page-sub">6 tables · Relationships & constraints</span>
+      </div>
+      <div class="topbar-right">
+        <div class="progress-chip"><span id="progressCount">0</span>/25 Completed</div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="schema-grid">
+
+        <div class="schema-table">
+          <div class="schema-table-header" style="--accent:#4ade80">
+            <span class="schema-icon">👤</span>
+            <span>Users</span>
+            <span class="pk-badge">PK: user_id</span>
+          </div>
+          <table class="schema-def">
+            <thead><tr><th>Column</th><th>Type</th><th>Constraints</th></tr></thead>
+            <tbody>
+              <tr class="pk-row"><td>user_id</td><td>INT</td><td>PK, AUTO_INC</td></tr>
+              <tr><td>full_name</td><td>VARCHAR(100)</td><td>NOT NULL</td></tr>
+              <tr><td>email</td><td>VARCHAR(100)</td><td>UNIQUE, NOT NULL</td></tr>
+              <tr><td>city</td><td>VARCHAR(100)</td><td>NOT NULL</td></tr>
+              <tr><td>registration_date</td><td>DATE</td><td>NOT NULL</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="schema-table">
+          <div class="schema-table-header" style="--accent:#60a5fa">
+            <span class="schema-icon">📅</span>
+            <span>Events</span>
+            <span class="pk-badge">PK: event_id</span>
+          </div>
+          <table class="schema-def">
+            <thead><tr><th>Column</th><th>Type</th><th>Constraints</th></tr></thead>
+            <tbody>
+              <tr class="pk-row"><td>event_id</td><td>INT</td><td>PK, AUTO_INC</td></tr>
+              <tr><td>title</td><td>VARCHAR(200)</td><td>NOT NULL</td></tr>
+              <tr><td>description</td><td>TEXT</td><td>—</td></tr>
+              <tr><td>city</td><td>VARCHAR(100)</td><td>NOT NULL</td></tr>
+              <tr><td>start_date</td><td>DATETIME</td><td>NOT NULL</td></tr>
+              <tr><td>end_date</td><td>DATETIME</td><td>NOT NULL</td></tr>
+              <tr><td>status</td><td>ENUM</td><td>upcoming/completed/cancelled</td></tr>
+              <tr class="fk-row"><td>organizer_id</td><td>INT</td><td>FK → Users</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="schema-table">
+          <div class="schema-table-header" style="--accent:#fb923c">
+            <span class="schema-icon">🎤</span>
+            <span>Sessions</span>
+            <span class="pk-badge">PK: session_id</span>
+          </div>
+          <table class="schema-def">
+            <thead><tr><th>Column</th><th>Type</th><th>Constraints</th></tr></thead>
+            <tbody>
+              <tr class="pk-row"><td>session_id</td><td>INT</td><td>PK, AUTO_INC</td></tr>
+              <tr class="fk-row"><td>event_id</td><td>INT</td><td>FK → Events</td></tr>
+              <tr><td>title</td><td>VARCHAR(200)</td><td>NOT NULL</td></tr>
+              <tr><td>speaker_name</td><td>VARCHAR(100)</td><td>NOT NULL</td></tr>
+              <tr><td>start_time</td><td>DATETIME</td><td>NOT NULL</td></tr>
+              <tr><td>end_time</td><td>DATETIME</td><td>NOT NULL</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="schema-table">
+          <div class="schema-table-header" style="--accent:#a78bfa">
+            <span class="schema-icon">📋</span>
+            <span>Registrations</span>
+            <span class="pk-badge">PK: registration_id</span>
+          </div>
+          <table class="schema-def">
+            <thead><tr><th>Column</th><th>Type</th><th>Constraints</th></tr></thead>
+            <tbody>
+              <tr class="pk-row"><td>registration_id</td><td>INT</td><td>PK, AUTO_INC</td></tr>
+              <tr class="fk-row"><td>user_id</td><td>INT</td><td>FK → Users</td></tr>
+              <tr class="fk-row"><td>event_id</td><td>INT</td><td>FK → Events</td></tr>
+              <tr><td>registration_date</td><td>DATE</td><td>NOT NULL</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="schema-table">
+          <div class="schema-table-header" style="--accent:#f472b6">
+            <span class="schema-icon">⭐</span>
+            <span>Feedback</span>
+            <span class="pk-badge">PK: feedback_id</span>
+          </div>
+          <table class="schema-def">
+            <thead><tr><th>Column</th><th>Type</th><th>Constraints</th></tr></thead>
+            <tbody>
+              <tr class="pk-row"><td>feedback_id</td><td>INT</td><td>PK, AUTO_INC</td></tr>
+              <tr class="fk-row"><td>user_id</td><td>INT</td><td>FK → Users</td></tr>
+              <tr class="fk-row"><td>event_id</td><td>INT</td><td>FK → Events</td></tr>
+              <tr><td>rating</td><td>INT</td><td>CHECK (1–5)</td></tr>
+              <tr><td>comments</td><td>TEXT</td><td>Optional</td></tr>
+              <tr><td>feedback_date</td><td>DATE</td><td>NOT NULL</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="schema-table">
+          <div class="schema-table-header" style="--accent:#34d399">
+            <span class="schema-icon">📁</span>
+            <span>Resources</span>
+            <span class="pk-badge">PK: resource_id</span>
+          </div>
+          <table class="schema-def">
+            <thead><tr><th>Column</th><th>Type</th><th>Constraints</th></tr></thead>
+            <tbody>
+              <tr class="pk-row"><td>resource_id</td><td>INT</td><td>PK, AUTO_INC</td></tr>
+              <tr class="fk-row"><td>event_id</td><td>INT</td><td>FK → Events</td></tr>
+              <tr><td>resource_type</td><td>ENUM</td><td>pdf/image/link</td></tr>
+              <tr><td>resource_url</td><td>VARCHAR(255)</td><td>NOT NULL</td></tr>
+              <tr><td>uploaded_at</td><td>DATETIME</td><td>NOT NULL</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ER Relationship Note -->
+    <section class="section">
+      <div class="section-header"><h2>Relationships</h2></div>
+      <div class="rel-grid">
+        <div class="rel-card">Users <span class="rel-arrow">─1:N─▶</span> Events <span class="rel-label">(organizer)</span></div>
+        <div class="rel-card">Events <span class="rel-arrow">─1:N─▶</span> Sessions</div>
+        <div class="rel-card">Users <span class="rel-arrow">─M:N─▶</span> Events <span class="rel-label">(via Registrations)</span></div>
+        <div class="rel-card">Users <span class="rel-arrow">─M:N─▶</span> Events <span class="rel-label">(via Feedback)</span></div>
+        <div class="rel-card">Events <span class="rel-arrow">─1:N─▶</span> Resources</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>updateProgress();</script>
+</body>
+</html>

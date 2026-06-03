@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Core Java Exercises</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">☕</span>
+          <div>
+            <div class="logo-title">Core Java</div>
+            <div class="logo-sub">Exercise Lab</div>
+          </div>
+        </div>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search exercises..." />
+      </div>
+      <div class="category-filters">
+        <button class="cat-btn active" data-cat="all">All</button>
+        <button class="cat-btn" data-cat="basics">Basics</button>
+        <button class="cat-btn" data-cat="oop">OOP</button>
+        <button class="cat-btn" data-cat="collections">Collections</button>
+        <button class="cat-btn" data-cat="advanced">Advanced</button>
+      </div>
+      <nav class="exercise-list" id="exerciseList"></nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="topbar">
+        <div class="breadcrumb" id="breadcrumb">Select an exercise</div>
+        <div class="topbar-actions">
+          <span class="badge" id="progressBadge">0 / 41 done</span>
+        </div>
+      </div>
+
+      <div class="content" id="mainContent">
+        <div class="welcome">
+          <div class="welcome-icon">☕</div>
+          <h1>Core Java Exercise Lab</h1>
+          <p>41 interactive exercises covering all core Java concepts. Pick an exercise from the sidebar to get started.</p>
+          <div class="welcome-stats">
+            <div class="stat"><span id="statDone">0</span><small>Completed</small></div>
+            <div class="stat"><span>41</span><small>Total</small></div>
+            <div class="stat"><span id="statPct">0%</span><small>Progress</small></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/exercises.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

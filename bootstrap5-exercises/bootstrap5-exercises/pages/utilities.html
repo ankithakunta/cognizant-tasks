@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Utilities — BS5 Hub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="../css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg hub-navbar sticky-top">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+      <span class="brand-icon"><i class="bi bi-bootstrap-fill"></i></span>
+      <span class="brand-text">BS5 <span class="text-accent">Hub</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <i class="bi bi-list text-white fs-4"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house-door me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="grid.html"><i class="bi bi-grid me-1"></i>Grid</a></li>
+        <li class="nav-item"><a class="nav-link" href="components.html"><i class="bi bi-puzzle me-1"></i>Components</a></li>
+        <li class="nav-item"><a class="nav-link" href="forms.html"><i class="bi bi-ui-checks me-1"></i>Forms</a></li>
+        <li class="nav-item"><a class="nav-link active" href="utilities.html"><i class="bi bi-tools me-1"></i>Utilities</a></li>
+        <li class="nav-item"><a class="nav-link" href="plugins.html"><i class="bi bi-plugin me-1"></i>Plugins</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="../index.html" class="text-accent">Home</a></li>
+        <li class="breadcrumb-item active text-muted">Utilities</li>
+      </ol>
+    </nav>
+    <h1><i class="bi bi-tools text-accent me-3"></i>Utilities</h1>
+    <p>Spacing, Colors, Display, Borders, Positioning, Icons — Exercises 12–17.</p>
+  </div>
+</div>
+
+<!-- SPACING -->
+<section class="exercise-section" id="spacing">
+  <div class="container">
+    <span class="ex-label">Exercise 12.1 & 12.2</span>
+    <h2 class="ex-title">Spacing Utilities</h2>
+    <p class="ex-desc">Margin and padding utilities. Use the controls to apply different spacing values and preview the result.</p>
+    <div class="demo-box">
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <h6 class="text-accent mb-2">Margin Examples</h6>
+          <div class="spacing-demo">
+            <div class="m-1 p-2">m-1 p-2</div>
+            <div class="m-3 p-2">m-3 p-2</div>
+            <div class="mt-4 p-2">mt-4 p-2</div>
+            <div class="mx-4 p-2">mx-4 p-2</div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <h6 class="text-accent mb-2">Padding Examples</h6>
+          <div class="spacing-demo d-flex flex-column gap-2">
+            <div class="p-2">p-2 (padding all)</div>
+            <div class="py-4 px-2">py-4 px-2</div>
+            <div class="pt-3 pb-1">pt-3 pb-1</div>
+          </div>
+        </div>
+      </div>
+      <hr style="border-color:var(--border)">
+      <h6 class="text-accent mb-3">Pricing Section — Spacing in action</h6>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="p-4" style="background:var(--dark3); border:1px solid var(--border); border-radius:12px; text-align:center;">
+            <h6 class="text-muted mb-3">Starter</h6>
+            <h2 class="mb-0" style="color:#fff; font-family:'Syne',sans-serif;">$0</h2>
+            <p class="text-muted small mb-4">/month</p>
+            <ul class="list-unstyled text-muted small mb-4">
+              <li class="py-1 border-bottom" style="border-color:var(--border)!important">5 Projects</li>
+              <li class="py-1 border-bottom" style="border-color:var(--border)!important">1GB Storage</li>
+              <li class="py-1">Community Support</li>
+            </ul>
+            <button class="btn btn-outline-light w-100">Get Started</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4" style="background:rgba(0,229,195,.08); border:2px solid var(--accent); border-radius:12px; text-align:center; position:relative;">
+            <span class="badge position-absolute top-0 start-50 translate-middle" style="background:var(--accent); color:#000;">Popular</span>
+            <h6 class="text-accent mb-3">Pro</h6>
+            <h2 class="mb-0" style="color:#fff; font-family:'Syne',sans-serif;">$29</h2>
+            <p class="text-muted small mb-4">/month</p>
+            <ul class="list-unstyled text-muted small mb-4">
+              <li class="py-1 border-bottom" style="border-color:var(--border)!important">Unlimited Projects</li>
+              <li class="py-1 border-bottom" style="border-color:var(--border)!important">50GB Storage</li>
+              <li class="py-1">Priority Support</li>
+            </ul>
+            <button class="btn btn-accent w-100">Start Pro</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4" style="background:var(--dark3); border:1px solid var(--border); border-radius:12px; text-align:center;">
+            <h6 class="text-muted mb-3">Enterprise</h6>
+            <h2 class="mb-0" style="color:#fff; font-family:'Syne',sans-serif;">$99</h2>
+            <p class="text-muted small mb-4">/month</p>
+            <ul class="list-unstyled text-muted small mb-4">
+              <li class="py-1 border-bottom" style="border-color:var(--border)!important">Unlimited Everything</li>
+              <li class="py-1 border-bottom" style="border-color:var(--border)!important">500GB Storage</li>
+              <li class="py-1">24/7 Support</li>
+            </ul>
+            <button class="btn btn-outline-light w-100">Contact Sales</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLORS -->
+<section class="exercise-section" id="colors">
+  <div class="container">
+    <span class="ex-label">Exercise 13.1 & 13.2</span>
+    <h2 class="ex-title">Colors & Backgrounds</h2>
+    <p class="ex-desc">Contextual background classes, text colors, and bg-gradient with bg-dark.</p>
+    <div class="demo-box">
+      <h6 class="text-accent mb-3">Background Color Classes</h6>
+      <div class="row g-2 mb-4">
+        <div class="col-6 col-md-3"><div class="bg-primary text-white text-center py-3 rounded fw-bold">bg-primary</div></div>
+        <div class="col-6 col-md-3"><div class="bg-secondary text-white text-center py-3 rounded fw-bold">bg-secondary</div></div>
+        <div class="col-6 col-md-3"><div class="bg-success text-white text-center py-3 rounded fw-bold">bg-success</div></div>
+        <div class="col-6 col-md-3"><div class="bg-danger text-white text-center py-3 rounded fw-bold">bg-danger</div></div>
+        <div class="col-6 col-md-3"><div class="bg-warning text-dark text-center py-3 rounded fw-bold">bg-warning</div></div>
+        <div class="col-6 col-md-3"><div class="bg-info text-dark text-center py-3 rounded fw-bold">bg-info</div></div>
+        <div class="col-6 col-md-3"><div class="bg-light text-dark text-center py-3 rounded fw-bold">bg-light</div></div>
+        <div class="col-6 col-md-3"><div class="bg-dark text-white text-center py-3 rounded fw-bold">bg-dark</div></div>
+      </div>
+      <h6 class="text-accent mb-3">Text Colors</h6>
+      <div class="d-flex flex-wrap gap-3 mb-4">
+        <span class="text-primary fw-bold">text-primary</span>
+        <span class="text-success fw-bold">text-success</span>
+        <span class="text-danger fw-bold">text-danger</span>
+        <span class="text-warning fw-bold">text-warning</span>
+        <span class="text-info fw-bold">text-info</span>
+        <span class="text-muted fw-bold">text-muted</span>
+        <span class="text-white fw-bold">text-white</span>
+      </div>
+      <h6 class="text-accent mb-3">bg-gradient + bg-dark</h6>
+      <div class="bg-dark bg-gradient text-white p-4 rounded-3 d-flex justify-content-between align-items-center">
+        <div>
+          <h5 class="mb-1" style="font-family:'Syne',sans-serif;">Dashboard Header</h5>
+          <p class="mb-0 small opacity-75">Using <code>bg-dark bg-gradient</code> with white text</p>
+        </div>
+        <i class="bi bi-bar-chart-line fs-2"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISPLAY -->
+<section class="exercise-section" id="display">
+  <div class="container">
+    <span class="ex-label">Exercise 14.1 & 14.2</span>
+    <h2 class="ex-title">Display & Visibility Utilities</h2>
+    <p class="ex-desc">d-none, d-md-block, d-lg-flex to show/hide sections. Resize the window to see responsive behavior.</p>
+    <div class="demo-box">
+      <div class="row g-3">
+        <div class="col-12">
+          <div class="p-3 rounded text-center d-block d-md-none" style="background:rgba(255,99,99,.1); border:1px dashed rgba(255,99,99,.4); color:#ff6363;">
+            <i class="bi bi-phone me-2"></i>Visible only on Mobile (d-block d-md-none)
+          </div>
+          <div class="p-3 rounded text-center d-none d-md-block d-lg-none" style="background:rgba(255,200,50,.1); border:1px dashed rgba(255,200,50,.4); color:#ffc832;">
+            <i class="bi bi-tablet me-2"></i>Visible only on Tablet (d-none d-md-block d-lg-none)
+          </div>
+          <div class="p-3 rounded text-center d-none d-lg-flex align-items-center justify-content-center gap-2" style="background:rgba(0,229,195,.1); border:1px dashed rgba(0,229,195,.4); color:var(--accent);">
+            <i class="bi bi-display fs-4"></i>Visible only on Desktop (d-none d-lg-flex)
+          </div>
+        </div>
+      </div>
+      <hr style="border-color:var(--border); margin:1.5rem 0">
+      <h6 class="text-accent mb-3">Responsive Sidebar (Exercise 14.2)</h6>
+      <div class="row g-0" style="min-height:120px; border-radius:10px; overflow:hidden; border:1px solid var(--border);">
+        <div class="col-md-3 d-none d-md-flex align-items-center justify-content-center flex-column p-3 gap-2" style="background:rgba(0,229,195,.08); border-right:1px solid var(--border);">
+          <i class="bi bi-layout-sidebar text-accent fs-4"></i>
+          <small class="text-accent">Sidebar (md+)</small>
+        </div>
+        <div class="col p-4 d-flex align-items-center" style="color:var(--text-muted);">
+          <div><i class="bi bi-info-circle text-accent me-2"></i>Main content. Sidebar appears on tablets and above. Resize the browser to hide/show it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BORDERS -->
+<section class="exercise-section" id="borders">
+  <div class="container">
+    <span class="ex-label">Exercise 15.1 & 15.2</span>
+    <h2 class="ex-title">Borders, Shadows & Rounded Corners</h2>
+    <p class="ex-desc">Border utilities, rounded classes, shadow effects on images and cards.</p>
+    <div class="demo-box">
+      <h6 class="text-accent mb-3">Border Utilities on Images</h6>
+      <div class="d-flex gap-4 flex-wrap align-items-center mb-4">
+        <div class="text-center">
+          <div style="width:80px; height:80px; background:linear-gradient(135deg,#00e5c3,#0070f3); border-radius:50%;" class="border border-3 border-primary"></div>
+          <small class="text-muted d-block mt-1">border-primary</small>
+        </div>
+        <div class="text-center">
+          <div style="width:80px; height:80px; background:linear-gradient(135deg,#00e5c3,#0070f3);" class="rounded-circle border border-3 border-success"></div>
+          <small class="text-muted d-block mt-1">rounded-circle</small>
+        </div>
+        <div class="text-center">
+          <div style="width:80px; height:80px; background:linear-gradient(135deg,#00e5c3,#0070f3);" class="rounded-pill border border-3 border-warning"></div>
+          <small class="text-muted d-block mt-1">rounded-pill</small>
+        </div>
+        <div class="text-center">
+          <div style="width:80px; height:80px; background:linear-gradient(135deg,#00e5c3,#0070f3);" class="rounded-3 border border-3 border-danger"></div>
+          <small class="text-muted d-block mt-1">rounded-3</small>
+        </div>
+        <div class="text-center">
+          <div style="width:80px; height:80px; background:linear-gradient(135deg,#00e5c3,#0070f3);" class="rounded-0 border border-3 border-info"></div>
+          <small class="text-muted d-block mt-1">rounded-0</small>
+        </div>
+      </div>
+      <hr style="border-color:var(--border)">
+      <h6 class="text-accent mb-3">Shadow & rounded-pill on Cards (Exercise 15.2)</h6>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="p-3 rounded shadow" style="background:#1e293b; color:var(--text-main);">
+            <h6 style="color:#fff">shadow</h6>
+            <p class="small text-muted mb-0">Standard box shadow applied.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 rounded shadow-lg" style="background:#1e293b; color:var(--text-main);">
+            <h6 style="color:#fff">shadow-lg</h6>
+            <p class="small text-muted mb-0">Larger, more pronounced shadow.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 rounded-pill shadow-lg px-4" style="background:#1e293b; color:var(--text-main);">
+            <h6 style="color:#fff">rounded-pill + shadow-lg</h6>
+            <p class="small text-muted mb-0">Pill shape with deep shadow.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POSITIONING -->
+<section class="exercise-section" id="positioning">
+  <div class="container">
+    <span class="ex-label">Exercise 16.1 & 16.2</span>
+    <h2 class="ex-title">Positioning Utilities</h2>
+    <p class="ex-desc">position-relative, position-absolute for badge overlays. Fixed footer demo.</p>
+    <div class="demo-box">
+      <h6 class="text-accent mb-3">Badge Overlay (position-relative + position-absolute)</h6>
+      <div class="d-flex gap-4 flex-wrap mb-4">
+        <div class="position-relative d-inline-block">
+          <div style="width:90px; height:90px; background:linear-gradient(135deg,#334155,#1e293b); border-radius:12px; border:1px solid var(--border);"></div>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">9+</span>
+        </div>
+        <div class="position-relative d-inline-block">
+          <div style="width:90px; height:90px; background:linear-gradient(135deg,#334155,#1e293b); border-radius:12px; border:1px solid var(--border); display:flex; align-items:center; justify-content:center;">
+            <i class="bi bi-bell text-white fs-3"></i>
+          </div>
+          <span class="position-absolute top-0 end-0 translate-middle badge" style="background:var(--accent); color:#000;">New</span>
+        </div>
+        <div class="position-relative d-inline-block">
+          <div style="width:90px; height:90px; background:linear-gradient(135deg,#334155,#1e293b); border-radius:12px; border:1px solid var(--border); display:flex; align-items:center; justify-content:center;">
+            <i class="bi bi-cart text-white fs-3"></i>
+          </div>
+          <span class="position-absolute bottom-0 end-0 translate-middle badge rounded-pill bg-success">5</span>
+        </div>
+      </div>
+      <div class="code-snippet">&lt;div class="position-relative"&gt;
+  &lt;img ... /&gt;
+  &lt;span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"&gt;9+&lt;/span&gt;
+&lt;/div&gt;</div>
+      <hr style="border-color:var(--border); margin:1.5rem 0">
+      <h6 class="text-accent mb-3">Fixed Footer Simulation</h6>
+      <div class="position-relative" style="height:120px; background:var(--dark3); border-radius:12px; overflow:hidden; border:1px solid var(--border);">
+        <p class="text-muted p-3 small">Page content area...</p>
+        <div class="position-absolute bottom-0 start-0 end-0 d-flex justify-content-between align-items-center px-4 py-2" style="background:rgba(0,229,195,.1); border-top:1px solid var(--accent);">
+          <small class="text-accent"><i class="bi bi-bootstrap-fill me-2"></i>Fixed Footer</small>
+          <small class="text-muted">position-fixed bottom-0</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ICONS -->
+<section class="exercise-section" id="icons">
+  <div class="container">
+    <span class="ex-label">Exercise 17.1 & 17.2</span>
+    <h2 class="ex-title">Bootstrap Icons</h2>
+    <p class="ex-desc">Social media icons in footer. Icon-only buttons replacing text buttons.</p>
+    <div class="demo-box">
+      <h6 class="text-accent mb-3">Social Media Icons in Footer (Exercise 17.1)</h6>
+      <div class="p-4 rounded" style="background:var(--dark3); border:1px solid var(--border);">
+        <div class="row align-items-center gy-3">
+          <div class="col-md-4">
+            <strong style="color:#fff; font-family:'Syne',sans-serif;"><i class="bi bi-bootstrap-fill text-accent me-2"></i>BS5 Hub</strong>
+            <p class="text-muted small mb-0 mt-1">Learning platform for Bootstrap 5</p>
+          </div>
+          <div class="col-md-4 text-md-center">
+            <div class="d-flex gap-3 justify-content-md-center">
+              <a href="#" class="social-icon" style="color:var(--text-muted); transition:.2s; font-size:1.4rem;" onmouseover="this.style.color='#1da1f2'" onmouseout="this.style.color='var(--text-muted)'"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" class="social-icon" style="color:var(--text-muted); transition:.2s; font-size:1.4rem;" onmouseover="this.style.color='#0a66c2'" onmouseout="this.style.color='var(--text-muted)'"><i class="bi bi-linkedin"></i></a>
+              <a href="#" class="social-icon" style="color:var(--text-muted); transition:.2s; font-size:1.4rem;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--text-muted)'"><i class="bi bi-github"></i></a>
+              <a href="#" class="social-icon" style="color:var(--text-muted); transition:.2s; font-size:1.4rem;" onmouseover="this.style.color='#ff0000'" onmouseout="this.style.color='var(--text-muted)'"><i class="bi bi-youtube"></i></a>
+              <a href="#" class="social-icon" style="color:var(--text-muted); transition:.2s; font-size:1.4rem;" onmouseover="this.style.color='#e1306c'" onmouseout="this.style.color='var(--text-muted)'"><i class="bi bi-instagram"></i></a>
+            </div>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <small class="text-muted">© 2025 BS5 Hub</small>
+          </div>
+        </div>
+      </div>
+      <hr style="border-color:var(--border); margin:1.5rem 0">
+      <h6 class="text-accent mb-3">Icon-only Buttons (Exercise 17.2)</h6>
+      <div class="d-flex gap-2 flex-wrap align-items-center">
+        <button class="btn btn-primary icon-btn-demo" title="Like" data-bs-toggle="tooltip"><i class="bi bi-heart"></i></button>
+        <button class="btn btn-success icon-btn-demo" title="Download" data-bs-toggle="tooltip"><i class="bi bi-download"></i></button>
+        <button class="btn btn-warning icon-btn-demo" title="Edit" data-bs-toggle="tooltip"><i class="bi bi-pencil"></i></button>
+        <button class="btn btn-danger icon-btn-demo" title="Delete" data-bs-toggle="tooltip"><i class="bi bi-trash"></i></button>
+        <button class="btn btn-info icon-btn-demo" title="Share" data-bs-toggle="tooltip"><i class="bi bi-share"></i></button>
+        <button class="btn btn-outline-light icon-btn-demo" title="Settings" data-bs-toggle="tooltip"><i class="bi bi-gear"></i></button>
+        <button class="btn btn-outline-light icon-btn-demo" title="Search" data-bs-toggle="tooltip"><i class="bi bi-search"></i></button>
+        <button class="btn btn-outline-light icon-btn-demo" title="Notifications" data-bs-toggle="tooltip"><i class="bi bi-bell"></i></button>
+      </div>
+      <p class="text-muted small mt-2">Hover buttons to see tooltips — using Bootstrap Icons with data-bs-toggle="tooltip"</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="hub-footer py-4">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <span><i class="bi bi-bootstrap-fill text-accent me-2"></i><strong>BS5 Hub</strong></span>
+    <div class="d-flex gap-2">
+      <a href="forms.html" class="btn btn-sm btn-outline-light">← Forms</a>
+      <a href="plugins.html" class="btn btn-sm btn-accent">Plugins →</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Initialize tooltips
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+  new bootstrap.Tooltip(el, { trigger: 'hover' });
+});
+</script>
+</body>
+</html>

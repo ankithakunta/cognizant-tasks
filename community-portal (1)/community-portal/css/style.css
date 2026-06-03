@@ -1,0 +1,1471 @@
+/*
+=================================================================
+  CityConnect – Community Event Portal
+  External Stylesheet: css/style.css
+  Covers CSS3 Exercises 1 through 11
+=================================================================
+*/
+
+
+/* ===============================================================
+   EXERCISE 1 — Why CSS? Inline vs Internal vs External
+   This file IS the external stylesheet.
+   Inline style  → <h1 style="color:#e63946"> in index.html
+   Embedded style → <style> in <head> sets body background-color
+   External style → This file, linked via <link rel="stylesheet">
+   Comments      → Each section labeled below
+   =============================================================== */
+
+
+/* ===============================================================
+   EXERCISE 3 — Selectors Playground
+   Universal selector  → * { margin:0; padding:0 }
+   Element selector    → h2 { … }
+   ID selector         → #mainHeader { … }
+   Class selector      → .eventCard { … }
+   Grouping selector   → h3, p { … }
+   =============================================================== */
+
+/* Universal selector – reset margin and padding */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===============================================================
+   EXERCISE 2 — CSS Syntax and Comments
+   Rules are consistently indented; descriptive comments above
+   every major selector block.
+   =============================================================== */
+
+
+/* ---------------------------------------------------------------
+   CSS CUSTOM PROPERTIES (Design tokens)
+   ---------------------------------------------------------------- */
+:root {
+  --clr-bg:        #0b0c10;
+  --clr-surface:   #16181f;
+  --clr-card:      #1e2029;
+  --clr-border:    #2c2f3a;
+  --clr-accent:    #e63946;
+  --clr-accent2:   #f4a261;
+  --clr-gold:      #ffd166;
+  --clr-green:     #06d6a0;
+  --clr-blue:      #4895ef;
+  --clr-text:      #e8e6e1;
+  --clr-muted:     #8a8fa8;
+  --font-display:  'Playfair Display', Georgia, serif;
+  --font-body:     'Nunito', 'Segoe UI', sans-serif;
+  --radius:        14px;
+  --trans:         0.3s ease;
+  --shadow-card:   0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+
+/* ---------------------------------------------------------------
+   BASE — Body
+   Exercise 1 (embedded): background-color fallback in <style>
+   Exercise 4: background-image with fallback color
+   Exercise 5: font-family, line-height
+   ---------------------------------------------------------------- */
+body {
+  /* Exercise 4: background-image with RGBA overlay + fallback HEX */
+  background-color: #0b0c10;                   /* fallback HEX color */
+  background-image:
+    linear-gradient(rgba(11, 12, 16, 0.92), rgba(11, 12, 16, 0.97)),
+    url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1600&q=60');
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+
+  /* Exercise 5: font-family, font-size, line-height */
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--clr-text);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+
+/* ---------------------------------------------------------------
+   EXERCISE 3 — Element Selector: h2
+   Applies to ALL <h2> elements across the page
+   ---------------------------------------------------------------- */
+/* Element selector – styles every h2 on the page */
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  color: var(--clr-text);
+}
+
+h2 span {
+  color: var(--clr-accent);
+}
+
+/* ---------------------------------------------------------------
+   EXERCISE 3 — Grouping Selector: h3, p
+   Styles <h3> and <p> together where common rules apply
+   ---------------------------------------------------------------- */
+/* Grouping selector – shared base styles for h3 and p */
+h3, p {
+  font-family: var(--font-body);
+  line-height: 1.7;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  margin-bottom: 0.5rem;
+}
+
+p {
+  font-size: 0.95rem;
+  color: var(--clr-muted);
+  margin-bottom: 0.6rem;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/* ---------------------------------------------------------------
+   LAYOUT UTILITIES
+   Exercise 10: % and vw-based flexible widths
+   ---------------------------------------------------------------- */
+/* Container – max-width centered with percentage horizontal padding */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 5%;          /* Exercise 10: % padding for flexibility */
+}
+
+/* Narrow container for forms */
+.container.narrow {
+  max-width: 700px;
+}
+
+/* Section padding using vh-relative values */
+.section-pad {
+  padding: 6rem 0;        /* spacious vertical rhythm */
+}
+
+/* Alternate section background */
+.alt-bg {
+  background-color: var(--clr-surface);
+}
+
+
+/* ---------------------------------------------------------------
+   SECTION HEADER
+   Exercise 4: linear-gradient on the underline accent
+   Exercise 5: text-align, text-transform, letter-spacing
+   ---------------------------------------------------------------- */
+/* Section header – centered title block with gradient underline */
+.section-header {
+  text-align: center;         /* Exercise 5: text-align */
+  margin-bottom: 3.5rem;
+  position: relative;
+}
+
+.section-header::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  margin: 1rem auto 0;
+  /* Exercise 4: gradient accent line */
+  background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent2));
+  border-radius: 2px;
+}
+
+.section-header p {
+  font-size: 1.05rem;
+  color: var(--clr-muted);
+  margin-top: 0.6rem;
+  /* Exercise 5: letter-spacing on description text */
+  letter-spacing: 0.03em;
+}
+
+
+/* ===============================================================
+   NAVIGATION
+   Exercise 6: list-style, padding/margin on li
+   Exercise 10: stacks vertically on mobile
+   =============================================================== */
+
+/* Style for the main navigation bar */
+#mainNav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 5%;
+  background: rgba(11, 12, 16, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+/* Navigation brand logo */
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--clr-text);
+  letter-spacing: 0.05em;
+}
+
+.nav-logo span {
+  color: var(--clr-accent);
+}
+
+/* ---------------------------------------------------------------
+   EXERCISE 6 — List Styling on nav
+   list-style-type: none removes bullets
+   padding and margin applied to li items
+   ---------------------------------------------------------------- */
+/* Nav links list – bullets removed, items spaced with padding */
+.nav-links {
+  display: flex;
+  gap: 0.2rem;
+  list-style-type: none;      /* Exercise 6: remove bullets */
+  list-style-position: inside;
+}
+
+/* Exercise 6: padding and margin on each list item */
+.nav-links li {
+  padding: 0 0.2rem;          /* Exercise 6: padding on li */
+  margin: 0 0.1rem;           /* Exercise 6: margin on li */
+}
+
+/* ---------------------------------------------------------------
+   EXERCISE 6 — Link Pseudo-Classes
+   :link, :hover, :active, :visited
+   ---------------------------------------------------------------- */
+/* Nav link – unvisited state */
+.nav-links a:link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;  /* Exercise 5: text-transform */
+  color: var(--clr-muted);
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  transition: color var(--trans), background var(--trans);
+  position: relative;
+}
+
+/* Nav link – visited state */
+.nav-links a:visited {
+  color: var(--clr-muted);
+}
+
+/* Nav link – hover state */
+.nav-links a:hover {
+  color: var(--clr-gold);
+  background: rgba(255, 209, 102, 0.08);
+}
+
+/* Nav link – active (clicked) state */
+.nav-links a:active {
+  color: var(--clr-accent);
+  background: rgba(230, 57, 70, 0.12);
+}
+
+/* Mobile hamburger toggle */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--clr-border);
+  border-radius: 8px;
+  color: var(--clr-text);
+  font-size: 1.3rem;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+  transition: var(--trans);
+}
+
+.nav-toggle:hover {
+  border-color: var(--clr-accent);
+  color: var(--clr-accent);
+}
+
+
+/* ===============================================================
+   EXERCISE 4 — Color & Background Styling: HERO SECTION
+   HEX and RGBA colors, background-image, linear-gradient
+   =============================================================== */
+
+/* Hero section – full viewport height with dark overlay */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  /* Exercise 10: 100vh for flexible full viewport height */
+}
+
+/* Exercise 4: RGBA overlay on top of the hero background */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 65% 55% at 60% 40%, rgba(230, 57, 70, 0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(72, 149, 239, 0.07) 0%, transparent 60%);
+  z-index: 0;
+}
+
+/* Hero content block – centered text */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 5%;
+  max-width: 860px;
+  margin: 0 auto;
+  animation: fadeUp 0.9s ease both;
+}
+
+/* Hero eyebrow label */
+.hero-eyebrow {
+  /* Exercise 5: letter-spacing, text-transform, font-weight */
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  /* Exercise 4: RGBA text color */
+  color: rgba(244, 162, 97, 0.85);
+  margin-bottom: 0.8rem;
+}
+
+/* ---------------------------------------------------------------
+   EXERCISE 3 — ID Selector: #mainHeader
+   Applied to the hero <h1>
+   ---------------------------------------------------------------- */
+/* Style for the main header banner – ID selector */
+#mainHeader {
+  font-family: var(--font-display);
+  /* Exercise 10: clamp() for responsive font size */
+  font-size: clamp(3.5rem, 10vw, 7.5rem);
+  line-height: 1;
+  font-weight: 900;
+  margin-bottom: 1.8rem;
+  /* NOTE: color is overridden by inline style="color:#e63946" (Exercise 1) */
+}
+
+/* Hero subtitle span */
+.hero-sub {
+  display: block;
+  font-size: clamp(1.8rem, 5vw, 3.8rem);
+  /* Exercise 4: HEX color */
+  color: #f4a261;
+  font-style: italic;
+}
+
+/* Welcome banner below hero title */
+#welcomeBanner {
+  /* Exercise 4: RGBA background */
+  background: rgba(230, 57, 70, 0.1);
+  border: 1px solid rgba(230, 57, 70, 0.35);
+  border-radius: var(--radius);
+  padding: 1rem 1.6rem;
+  margin: 0 auto 2rem;
+  max-width: 560px;
+  font-size: 0.95rem;
+  color: var(--clr-text);
+  display: inline-block;
+  text-align: left;
+}
+
+#welcomeBanner strong {
+  color: var(--clr-gold);
+}
+
+.special-offer {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--clr-accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Hero CTA buttons row */
+.hero-cta-row {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+/* Scrolling news ticker */
+.hero-ticker {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  /* Exercise 4: HEX background color */
+  background: #e63946;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.6rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+#tickerText {
+  display: inline-block;
+  animation: ticker 26s linear infinite;
+}
+
+@keyframes ticker {
+  from { transform: translateX(100vw); }
+  to   { transform: translateX(-100%); }
+}
+
+
+/* ===============================================================
+   EXERCISE 2 — CSS Syntax and Comments
+   Style for main CTA button (as shown in exercise example)
+   =============================================================== */
+
+/* Style for main CTA button */
+.cta-button {
+  /* Exercise 4: HEX color values */
+  background-color: #e63946;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 8px;
+  padding: 0.9rem 2.2rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--trans), transform var(--trans), box-shadow var(--trans);
+}
+
+/* CTA button hover */
+.cta-button:hover {
+  background-color: #c1121f;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(230, 57, 70, 0.4);
+  color: #ffffff;
+}
+
+/* CTA button active */
+.cta-button:active {
+  transform: translateY(0);
+}
+
+/* CTA button full width variant */
+.cta-button.full-width {
+  width: 100%;
+}
+
+/* Outline (ghost) button variant */
+.btn-outline {
+  background: transparent;
+  color: var(--clr-text);
+  border: 2px solid var(--clr-border);
+  border-radius: 8px;
+  padding: 0.9rem 2.2rem;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  transition: var(--trans);
+}
+
+.btn-outline:hover {
+  border-color: var(--clr-text);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--clr-text);
+}
+
+/* Secondary button */
+.btn-secondary {
+  background: var(--clr-card);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--trans);
+}
+
+.btn-secondary:hover {
+  border-color: var(--clr-gold);
+  color: var(--clr-gold);
+}
+
+/* Danger button */
+.btn-danger {
+  background: rgba(230, 57, 70, 0.1);
+  border: 1px solid var(--clr-accent);
+  color: var(--clr-accent);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--trans);
+}
+
+.btn-danger:hover {
+  background: rgba(230, 57, 70, 0.25);
+}
+
+
+/* ===============================================================
+   EXERCISE 3 — Class Selector: .eventCard
+   Exercise 8 — Box Model: margin, padding, border on .eventCard
+   =============================================================== */
+
+/* Style for event card containers – class selector */
+.eventCard {
+  background: var(--clr-card);
+
+  /* Exercise 8: border on .eventCard */
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+
+  /* Exercise 8: padding inside .eventCard */
+  padding: 1.5rem;
+
+  /* Exercise 8: margin around .eventCard */
+  margin: 0 0 1.5rem 0;
+
+  transition: transform var(--trans), box-shadow var(--trans), border-color var(--trans);
+}
+
+.eventCard:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card);
+  border-color: rgba(230, 57, 70, 0.4);
+}
+
+
+/* ===============================================================
+   EVENTS GRID
+   Exercise 10: CSS Grid with auto-fill responsive columns
+   =============================================================== */
+
+/* Events grid – responsive auto-fill columns */
+.events-grid {
+  /* Exercise 10: CSS Grid for responsive layouts */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.6rem;
+}
+
+/* Individual event card (generated by JS, gets .eventCard class too) */
+.event-card {
+  background: var(--clr-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform var(--trans), box-shadow var(--trans);
+}
+
+.event-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card);
+}
+
+.event-card-img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  display: block;
+}
+
+.event-card-body {
+  /* Exercise 8: padding inside card body */
+  padding: 1.2rem 1.4rem;
+}
+
+.event-card-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-accent);
+  margin-bottom: 0.4rem;
+}
+
+.event-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  margin-bottom: 0.3rem;
+}
+
+.event-card-meta {
+  font-size: 0.82rem;
+  color: var(--clr-muted);
+}
+
+.event-card-fee {
+  display: inline-block;
+  margin-top: 0.8rem;
+  /* Exercise 4: RGBA background for fee badge */
+  background: rgba(255, 209, 102, 0.12);
+  color: var(--clr-gold);
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  padding: 0.22rem 0.8rem;
+  border-radius: 40px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+
+/* ===============================================================
+   EXERCISE 9 — Multiple Columns: Community Bulletin
+   column-count, column-gap, column-rule
+   =============================================================== */
+
+/* Community bulletin – newspaper-style multi-column layout */
+.bulletin-columns {
+  /* Exercise 9: multi-column properties */
+  column-count: 2;
+  column-gap: 30px;
+  column-rule: 1px solid rgba(140, 140, 165, 0.3);
+
+  background: var(--clr-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+}
+
+.bulletin-columns h3 {
+  font-size: 1rem;
+  color: var(--clr-accent);
+  /* Exercise 5: text-transform, letter-spacing */
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.4rem;
+  margin-top: 1.2rem;
+  /* Prevent column break inside heading */
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.bulletin-columns h3:first-child {
+  margin-top: 0;
+}
+
+.bulletin-columns p {
+  font-size: 0.9rem;
+  /* Exercise 5: line-height on descriptive text */
+  line-height: 1.8;
+  color: var(--clr-muted);
+  margin-bottom: 0.5rem;
+  /* Exercise 5: text-align justify for newspaper feel */
+  text-align: justify;
+}
+
+
+/* ===============================================================
+   EXERCISE 7 — Table Styling
+   border, padding, background-color, zebra nth-child(even),
+   border-collapse: collapse, text-align: center
+   =============================================================== */
+
+/* Table wrapper for horizontal scroll on small screens */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--clr-border);
+}
+
+/* Main table – Exercise 7 */
+#adminTable,
+.gallery-table {
+  width: 100%;
+
+  /* Exercise 7: border-collapse */
+  border-collapse: collapse;
+
+  font-size: 0.9rem;
+}
+
+/* Exercise 7: th – background color, padding, border */
+#adminTable th,
+.gallery-table th {
+  background-color: #e63946;      /* Exercise 4: HEX background */
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  /* Exercise 7: padding on th */
+  padding: 1rem 1.2rem;
+
+  /* Exercise 7: text-align center */
+  text-align: center;
+
+  /* Exercise 7: border on th */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Exercise 7: td – padding, border, text-align */
+#adminTable td,
+.gallery-table td {
+  /* Exercise 7: padding on td */
+  padding: 0.95rem 1.2rem;
+
+  /* Exercise 7: border on td */
+  border: 1px solid var(--clr-border);
+
+  /* Exercise 7: text-align center */
+  text-align: center;
+
+  color: var(--clr-text);
+  background: var(--clr-card);
+  vertical-align: middle;
+}
+
+/* Exercise 7: zebra striping with nth-child(even) */
+#adminTable tbody tr:nth-child(even) td {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+#adminTable tbody tr:hover td {
+  background-color: rgba(230, 57, 70, 0.05);
+  transition: background var(--trans);
+}
+
+/* Status badges inside admin table */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 40px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.badge-open    { background: rgba(6, 214, 160, 0.15); color: #06d6a0; border: 1px solid #06d6a0; }
+.badge-filling { background: rgba(255, 209, 102, 0.15); color: #ffd166; border: 1px solid #ffd166; }
+.badge-full    { background: rgba(230, 57, 70, 0.15); color: #e63946; border: 1px solid #e63946; }
+
+/* Gallery table specifics */
+.gallery-table {
+  border-spacing: 0;
+}
+
+.gallery-table caption {
+  caption-side: bottom;
+  padding: 0.8rem;
+  font-size: 0.82rem;
+  color: var(--clr-muted);
+  text-align: center;
+  font-style: italic;
+}
+
+.gallery-table td {
+  padding: 0;
+  border: 2px solid var(--clr-border);
+  position: relative;
+}
+
+/* Gallery images */
+.gallery-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+  transition: filter var(--trans), transform var(--trans);
+}
+
+.gallery-img:hover {
+  filter: brightness(1.15);
+}
+
+.img-caption {
+  display: block;
+  background: var(--clr-card);
+  padding: 0.5rem 0.8rem;
+  font-size: 0.8rem;
+  color: var(--clr-muted);
+  text-align: center;
+  border-top: 1px solid var(--clr-border);
+}
+
+/* Lightbox overlay */
+#lightboxOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+
+#lightboxOverlay.active {
+  display: flex;
+}
+
+#lightboxImg {
+  max-width: 88vw;
+  max-height: 85vh;
+  border-radius: var(--radius);
+  object-fit: contain;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+}
+
+
+/* ===============================================================
+   EXERCISE 8 — Box Model & Layout Control
+   margin, padding, border, outline on forms and .eventCard
+   visibility:hidden vs display:none demo
+   =============================================================== */
+
+/* Form card – box model properties */
+.form-card {
+  background: var(--clr-card);
+
+  /* Exercise 8: border */
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+
+  /* Exercise 8: padding */
+  padding: 2.5rem;
+
+  /* Exercise 8: margin */
+  margin-bottom: 2rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* Form group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* Form label */
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clr-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Form inputs, selects, textareas */
+input,
+select,
+textarea {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: 8px;
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.8rem 1rem;
+  width: 100%;
+  transition: border-color var(--trans), outline var(--trans);
+  /* Remove default outline to use custom */
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--clr-muted);
+  font-style: italic;
+}
+
+/* Exercise 8: outline on focused form fields */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--clr-accent);
+  /* Exercise 8: outline property */
+  outline: 2px solid rgba(230, 57, 70, 0.25);
+  outline-offset: 2px;
+}
+
+/* Form row – two columns side by side */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+/* Fee display inside form */
+.fee-display {
+  background: rgba(255, 209, 102, 0.08);
+  border: 1px solid rgba(255, 209, 102, 0.3);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.9rem;
+  color: var(--clr-gold);
+}
+
+/* Form output message */
+.form-output {
+  display: block;
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  min-height: 1rem;
+  transition: all var(--trans);
+}
+
+.form-output.success {
+  background: rgba(6, 214, 160, 0.1);
+  border: 1px solid #06d6a0;
+  color: #06d6a0;
+}
+
+.form-output.error {
+  background: rgba(230, 57, 70, 0.1);
+  border: 1px solid var(--clr-accent);
+  color: var(--clr-accent);
+}
+
+/* Field hint (phone validation) */
+.field-hint {
+  font-size: 0.78rem;
+  min-height: 1rem;
+}
+
+.field-hint.ok  { color: #06d6a0; }
+.field-hint.err { color: var(--clr-accent); }
+
+/* Character counter */
+.char-counter {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--clr-muted);
+}
+
+/* Feedback: event fee tag */
+.event-fee-tag {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--clr-gold);
+  min-height: 1.2rem;
+  margin-top: 0.3rem;
+}
+
+/* ---------------------------------------------------------------
+   EXERCISE 8 — visibility: hidden vs display: none demo
+   ---------------------------------------------------------------- */
+
+/* Box model demo section */
+.box-model-demo {
+  margin-top: 2rem;
+}
+
+.box-model-demo h3 {
+  margin-bottom: 0.6rem;
+}
+
+.demo-btn-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+
+.demo-boxes {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Exercise 8: demo boxes with border, padding, margin */
+.demo-box {
+  background: rgba(72, 149, 239, 0.12);
+  border: 2px dashed var(--clr-blue);
+  border-radius: 8px;
+  /* Exercise 8: explicit padding and margin */
+  padding: 1.2rem 1.6rem;
+  margin: 0.5rem 0;
+  color: var(--clr-blue);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--trans);
+  min-width: 200px;
+  text-align: center;
+}
+
+.demo-box-alt {
+  border-color: var(--clr-gold);
+  background: rgba(255, 209, 102, 0.1);
+  color: var(--clr-gold);
+}
+
+/* Exercise 8: display: none hides element and collapses space */
+.demo-box.hidden-display {
+  display: none;
+}
+
+/* Exercise 8: visibility: hidden hides element but preserves space */
+.demo-box.hidden-visibility {
+  visibility: hidden;
+}
+
+
+/* ===============================================================
+   VIDEO SECTION
+   =============================================================== */
+
+/* Video wrapper */
+.video-wrapper {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--clr-border);
+  background: #000;
+  margin-bottom: 2rem;
+}
+
+.video-wrapper video {
+  display: block;
+}
+
+/* Video status bar */
+.video-status {
+  padding: 0.7rem 1.2rem;
+  font-size: 0.85rem;
+  color: var(--clr-muted);
+  background: var(--clr-card);
+  border-top: 1px solid var(--clr-border);
+}
+
+.video-status.ready {
+  color: var(--clr-green);
+}
+
+/* Preferences card */
+.preferences-card {
+  margin-top: 0;
+}
+
+.preferences-card p {
+  margin-bottom: 1rem;
+}
+
+.pref-row {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.pref-row select {
+  flex: 1;
+  min-width: 180px;
+}
+
+.pref-status {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  min-height: 1.2rem;
+}
+
+
+/* ===============================================================
+   GEOLOCATION MAP SECTION
+   =============================================================== */
+
+/* Map card */
+.map-card {
+  text-align: center;
+}
+
+.map-card .cta-button {
+  margin-bottom: 1.5rem;
+}
+
+.location-output {
+  margin: 1rem 0;
+  min-height: 60px;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.placeholder-text {
+  color: var(--clr-muted);
+  font-style: italic;
+}
+
+.location-box {
+  /* Exercise 4: RGBA background */
+  background: rgba(72, 149, 239, 0.08);
+  border: 1px solid var(--clr-blue);
+  border-radius: 8px;
+  padding: 1.2rem;
+  text-align: left;
+}
+
+.location-box strong {
+  color: var(--clr-blue);
+}
+
+.location-error {
+  background: rgba(230, 57, 70, 0.08);
+  border: 1px solid var(--clr-accent);
+  border-radius: 8px;
+  padding: 1rem;
+  color: var(--clr-accent);
+  font-size: 0.9rem;
+}
+
+/* Nearby events grid */
+.nearby-events {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.nearby-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  animation: fadeUp 0.5s ease both;
+}
+
+.nearby-card .tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--clr-accent);
+  margin-bottom: 0.3rem;
+}
+
+.nearby-card p {
+  font-size: 0.82rem;
+}
+
+
+/* ===============================================================
+   EXERCISE 6 — Footer Link Styling
+   :link, :hover, :active, :visited pseudo-classes
+   list-style-type: none on footer links
+   =============================================================== */
+
+/* Site footer */
+#siteFooter {
+  border-top: 1px solid var(--clr-border);
+  padding: 3rem 5%;
+  text-align: center;
+  background: var(--clr-surface);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Footer brand */
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: var(--clr-text);
+}
+
+.footer-brand span {
+  color: var(--clr-accent);
+}
+
+/* Footer navigation list */
+.footer-links {
+  display: flex;
+  gap: 0.5rem;
+  list-style-type: none;   /* Exercise 6: remove bullets */
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Exercise 6: padding and margin on footer list items */
+.footer-links li {
+  padding: 0 0.4rem;
+  margin: 0 0.2rem;
+}
+
+/* Footer link – unvisited */
+.footer-links a:link {
+  color: var(--clr-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  transition: color var(--trans), background var(--trans);
+}
+
+/* Footer link – visited */
+.footer-links a:visited {
+  color: var(--clr-muted);
+}
+
+/* Footer link – hover */
+.footer-links a:hover {
+  color: var(--clr-gold);
+  background: rgba(255, 209, 102, 0.08);
+}
+
+/* Footer link – active */
+.footer-links a:active {
+  color: var(--clr-accent);
+}
+
+.footer-copy {
+  font-size: 0.82rem;
+  color: var(--clr-muted);
+  margin: 0;
+}
+
+
+/* ===============================================================
+   EXERCISE 5 — Typography
+   font-family, font-size, font-style, font-weight
+   text-align, text-transform, letter-spacing, line-height
+   =============================================================== */
+
+/* Code tag used in demos */
+code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  color: var(--clr-accent2);
+}
+
+/* Emphasised text */
+em {
+  font-style: italic;
+  color: var(--clr-gold);
+}
+
+/* Strong text */
+strong {
+  font-weight: 700;
+}
+
+
+/* ===============================================================
+   ANIMATIONS
+   =============================================================== */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fadeIn {
+  animation: fadeUp 0.6s ease both;
+}
+
+
+/* ===============================================================
+   EXERCISE 10 — Responsive Web Design with Media Queries
+   Screens < 768px: vertical nav, smaller fonts, flexible layouts
+   Uses %, vw, vh for flexible units
+   =============================================================== */
+
+/* ── Tablet and below (≤ 1024px) ── */
+@media (max-width: 1024px) {
+  .events-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+/* ── Mobile (≤ 768px) — MAIN BREAKPOINT ── */
+@media (max-width: 768px) {
+
+  /* Exercise 10: nav links stack vertically */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(11, 12, 16, 0.97);
+    border-top: 1px solid var(--clr-border);
+    padding: 1rem 5%;
+    gap: 0;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links li {
+    padding: 0.15rem 0;
+    margin: 0;
+  }
+
+  .nav-links a:link {
+    display: block;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  /* Show mobile toggle button */
+  .nav-toggle {
+    display: block;
+  }
+
+  /* Exercise 10: reduce font sizes on mobile */
+  body {
+    font-size: 15px;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+  }
+
+  /* Exercise 10: hero adjustments */
+  #mainHeader {
+    font-size: clamp(2.8rem, 12vw, 5rem);
+  }
+
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-button,
+  .btn-outline {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  /* Exercise 10: form row stacks on mobile */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Exercise 10: form card padding reduced */
+  .form-card {
+    padding: 1.5rem;
+  }
+
+  /* Exercise 9: bulletin to single column on mobile */
+  .bulletin-columns {
+    column-count: 1;
+    padding: 1.5rem;
+  }
+
+  /* Exercise 10: gallery images sized for mobile */
+  .gallery-img {
+    height: 150px;
+  }
+
+  /* Nearby events full width */
+  .nearby-events {
+    grid-template-columns: 1fr;
+  }
+
+  /* Demo boxes full width */
+  .demo-boxes {
+    flex-direction: column;
+  }
+
+  .demo-box {
+    min-width: unset;
+    width: 100%;
+  }
+
+  /* Pref row stacks */
+  .pref-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Table wrapper shrinks and scrolls */
+  .table-wrapper {
+    font-size: 0.82rem;
+  }
+
+  #adminTable th,
+  #adminTable td {
+    padding: 0.7rem 0.8rem;
+  }
+}
+
+/* ── Small mobile (≤ 480px) ── */
+@media (max-width: 480px) {
+  /* Exercise 10: % and vw flexible layout */
+  .container {
+    padding: 0 4%;
+  }
+
+  .section-pad {
+    padding: 4rem 0;
+  }
+
+  #mainHeader {
+    font-size: 2.6rem;
+  }
+
+  .hero-sub {
+    font-size: 1.5rem;
+  }
+
+  /* Gallery table collapses to single column block */
+  .gallery-table,
+  .gallery-table tbody,
+  .gallery-table tr,
+  .gallery-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .gallery-table thead {
+    display: none;
+  }
+
+  .gallery-table td {
+    border-bottom: 2px solid var(--clr-border);
+  }
+}

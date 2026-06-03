@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SQL Exercise Lab – ANSI SQL Using MySQL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">SQL Lab</span>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+    </div>
+
+    <nav class="nav-section">
+      <div class="nav-label">Navigate</div>
+      <a href="index.html" class="nav-item active" data-page="home">
+        <span class="nav-icon">⌂</span> Dashboard
+      </a>
+      <a href="schema.html" class="nav-item" data-page="schema">
+        <span class="nav-icon">◈</span> Schema
+      </a>
+      <a href="exercises.html" class="nav-item" data-page="exercises">
+        <span class="nav-icon">◆</span> All Exercises
+      </a>
+    </nav>
+
+    <nav class="nav-section">
+      <div class="nav-label">Categories</div>
+      <a href="exercises.html?cat=user" class="nav-item"><span class="nav-icon tag-user">●</span> User Queries</a>
+      <a href="exercises.html?cat=event" class="nav-item"><span class="nav-icon tag-event">●</span> Event Queries</a>
+      <a href="exercises.html?cat=session" class="nav-item"><span class="nav-icon tag-session">●</span> Session Queries</a>
+      <a href="exercises.html?cat=feedback" class="nav-item"><span class="nav-icon tag-feedback">●</span> Feedback Queries</a>
+      <a href="exercises.html?cat=resource" class="nav-item"><span class="nav-icon tag-resource">●</span> Resource Queries</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Dashboard</h1>
+        <span class="page-sub">ANSI SQL Using MySQL · Module 2</span>
+      </div>
+      <div class="topbar-right">
+        <div class="progress-chip">
+          <span id="progressCount">0</span>/25 Completed
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO STATS -->
+    <section class="stats-grid">
+      <div class="stat-card accent-green">
+        <div class="stat-icon">👤</div>
+        <div class="stat-body">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Users</div>
+        </div>
+      </div>
+      <div class="stat-card accent-blue">
+        <div class="stat-icon">📅</div>
+        <div class="stat-body">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Events</div>
+        </div>
+      </div>
+      <div class="stat-card accent-orange">
+        <div class="stat-icon">🎤</div>
+        <div class="stat-body">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Sessions</div>
+        </div>
+      </div>
+      <div class="stat-card accent-pink">
+        <div class="stat-icon">📝</div>
+        <div class="stat-body">
+          <div class="stat-num">25</div>
+          <div class="stat-label">Exercises</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXERCISE QUICK GRID -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Exercises Overview</h2>
+        <a href="exercises.html" class="btn-link">View All →</a>
+      </div>
+      <div class="exercise-grid" id="dashboardGrid">
+        <!-- filled by JS -->
+      </div>
+    </section>
+
+    <!-- SCHEMA PREVIEW -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Schema Overview</h2>
+        <a href="schema.html" class="btn-link">Full Schema →</a>
+      </div>
+      <div class="schema-mini">
+        <div class="table-chip">👤 Users</div>
+        <div class="table-chip">📅 Events</div>
+        <div class="table-chip">🎤 Sessions</div>
+        <div class="table-chip">📋 Registrations</div>
+        <div class="table-chip">⭐ Feedback</div>
+        <div class="table-chip">📁 Resources</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+  renderDashboardGrid();
+  updateProgress();
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exercises – SQL Exercise Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo"><span class="logo-icon">⬡</span><span class="logo-text">SQL Lab</span></div>
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+    </div>
+    <nav class="nav-section">
+      <div class="nav-label">Navigate</div>
+      <a href="index.html" class="nav-item"><span class="nav-icon">⌂</span> Dashboard</a>
+      <a href="schema.html" class="nav-item"><span class="nav-icon">◈</span> Schema</a>
+      <a href="exercises.html" class="nav-item active"><span class="nav-icon">◆</span> All Exercises</a>
+    </nav>
+    <nav class="nav-section">
+      <div class="nav-label">Categories</div>
+      <a href="exercises.html?cat=user" class="nav-item cat-filter" data-cat="user"><span class="nav-icon tag-user">●</span> User Queries</a>
+      <a href="exercises.html?cat=event" class="nav-item cat-filter" data-cat="event"><span class="nav-icon tag-event">●</span> Event Queries</a>
+      <a href="exercises.html?cat=session" class="nav-item cat-filter" data-cat="session"><span class="nav-icon tag-session">●</span> Session Queries</a>
+      <a href="exercises.html?cat=feedback" class="nav-item cat-filter" data-cat="feedback"><span class="nav-icon tag-feedback">●</span> Feedback Queries</a>
+      <a href="exercises.html?cat=resource" class="nav-item cat-filter" data-cat="resource"><span class="nav-icon tag-resource">●</span> Resource Queries</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">All Exercises</h1>
+        <span class="page-sub">25 SQL problems · Click to expand</span>
+      </div>
+      <div class="topbar-right">
+        <div class="progress-chip"><span id="progressCount">0</span>/25 Completed</div>
+      </div>
+    </header>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+      <input type="text" id="searchBox" placeholder="🔍 Search exercises..." class="search-input">
+      <div class="filter-chips" id="filterChips">
+        <button class="chip active" data-cat="all">All</button>
+        <button class="chip" data-cat="user" style="--chip-color:#4ade80">User</button>
+        <button class="chip" data-cat="event" style="--chip-color:#60a5fa">Event</button>
+        <button class="chip" data-cat="session" style="--chip-color:#fb923c">Session</button>
+        <button class="chip" data-cat="feedback" style="--chip-color:#f472b6">Feedback</button>
+        <button class="chip" data-cat="resource" style="--chip-color:#34d399">Resource</button>
+      </div>
+    </div>
+
+    <!-- EXERCISES LIST -->
+    <div class="exercises-list" id="exercisesList">
+      <!-- filled by JS -->
+    </div>
+
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-title-area">
+        <span class="modal-num" id="modalNum"></span>
+        <h2 class="modal-title" id="modalTitle"></h2>
+      </div>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-problem">
+        <div class="modal-section-label">Problem Statement</div>
+        <p id="modalProblem"></p>
+      </div>
+      <div class="modal-solution">
+        <div class="modal-section-label">
+          SQL Solution
+          <button class="btn-copy" id="copyBtn">⧉ Copy</button>
+        </div>
+        <div class="code-block">
+          <pre id="modalSQL"></pre>
+        </div>
+      </div>
+      <div class="modal-explanation">
+        <div class="modal-section-label">Explanation</div>
+        <p id="modalExplanation"></p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-complete" id="completeBtn">✓ Mark Complete</button>
+      <button class="btn-prev" id="prevBtn">← Prev</button>
+      <button class="btn-next" id="nextBtn">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+  renderExercisesList();
+  updateProgress();
+  initFilters();
+  initSearch();
+  initModal();
+
+  // Check URL params
+  const urlCat = new URLSearchParams(window.location.search).get('cat');
+  if (urlCat) filterByCategory(urlCat);
+</script>
+</body>
+</html>
